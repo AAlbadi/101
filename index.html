@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DROOBEE – P2P RV & Camper Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-brown-dark': '#4a2c2a',
+              'brand-brown-medium': '#a37b73',
+              'brand-brown-light': '#d5b9b2',
+              'brand-sand': '#f3e9e1',
+              'brand-sand-dark': '#e8dfd5',
+              'brand-accent-teal': '#008080',
+              'brand-accent-teal-dark': '#006666',
+              'brand-accent-orange': '#d95f02',
+              'brand-accent-orange-dark': '#b34e01',
+              'brand-success': '#2a9d8f',
+              'brand-error': '#e76f51',
+              'brand-gradient-start': '#3d2522',
+              'brand-gradient-end': '#6b4e48',
+            },
+            fontFamily: {
+              sans: ['Urbanist', 'Tajawal', 'sans-serif'],
+              arabic: ['Tajawal', 'sans-serif'],
+              english: ['Urbanist', 'sans-serif'],
+            },
+            boxShadow: {
+              'depth-sm': '0 2px 8px rgba(74, 44, 42, 0.08), 0 1px 3px rgba(74, 44, 42, 0.12)',
+              'depth-md': '0 4px 16px rgba(74, 44, 42, 0.12), 0 2px 8px rgba(74, 44, 42, 0.16)',
+              'depth-lg': '0 8px 32px rgba(74, 44, 42, 0.16), 0 4px 16px rgba(74, 44, 42, 0.20)',
+              'depth-xl': '0 16px 48px rgba(74, 44, 42, 0.20), 0 8px 24px rgba(74, 44, 42, 0.24)',
+              'inner-glow': 'inset 0 1px 0 0 rgba(255, 255, 255, 0.1)',
+            },
+            backgroundImage: {
+              'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+              'gradient-warm': 'linear-gradient(135deg, #f3e9e1 0%, #e8dfd5 50%, #ddd0c3 100%)',
+              'gradient-brown': 'linear-gradient(135deg, #6b4e48 0%, #4a2c2a 100%)',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.4",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
