@@ -4,6 +4,7 @@ import type { Vehicle } from '../types';
 import VehicleCard from '../components/VehicleCard';
 import SearchBar, { SearchFilters } from '../components/SearchBar';
 import MapView from '../components/MapView';
+import Hero from '../components/Hero';
 import { useI18n } from '../contexts/I18nContext';
 
 interface HomePageProps {
@@ -86,9 +87,12 @@ const HomePage: React.FC<HomePageProps> = ({ vehicles }) => {
 
   return (
     <div className="flex flex-col h-full bg-gradient-to-br from-[#f5ebe0] via-[#e8d5c4] to-[#d5b9a5]">
+      {/* Hero Section */}
+      <Hero />
+
       {/* Search Bar - Fixed at top */}
-      <div className="bg-white backdrop-blur-md border-b-2 border-[#8b6f47]/30 sticky top-16 md:top-24 z-40 shadow-depth-md">
-        <div className="container mx-auto px-4 sm:px-6 md:px-8 py-3 md:py-5">
+      <div className="bg-white backdrop-blur-md border-b border-gray-200 sticky top-16 md:top-24 z-40 shadow-sm">
+        <div className="container mx-auto px-4 sm:px-6 md:px-8 py-4 md:py-6">
           <SearchBar onSearch={handleSearch} />
         </div>
       </div>
