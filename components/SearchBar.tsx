@@ -82,6 +82,18 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
     };
   }, []);
 
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowLocationDropdown(false);
+        setShowDateOptions(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   useEffect(() => {
     if (!filters.location || filters.location.length < 2) {
       setSuggestions([]);
@@ -264,7 +276,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
                   setShowLocationDropdown(true);
                 }}
                 onFocus={() => setShowLocationDropdown(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    handleSearch();
+                    setShowLocationDropdown(false);
+                  }
+                }}
                 className="flex-1 text-base font-bold text-[#4a3626] placeholder-[#a37b73] focus:outline-none bg-transparent"
+                aria-label="Search location"
               />
               <button
                 onClick={(e) => {
@@ -284,7 +303,12 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
               </button>
             </div>
             {(showLocationDropdown && (suggestions.length > 0 || filters.location === '')) && (
-              <div ref={locationDropdownRef} className="absolute left-0 right-0 md:left-auto md:right-auto mt-2 w-full md:w-80 bg-white border-2 border-[#d5b9a5] rounded-2xl shadow-depth-xl z-50">
+              <div
+                ref={locationDropdownRef}
+                className="absolute left-0 right-0 md:left-auto md:right-auto mt-2 w-full md:w-96 bg-white border-2 border-[#d5b9a5] rounded-2xl shadow-depth-xl z-50 animate-dropdown-appear"
+                role="listbox"
+                aria-label="Location suggestions"
+              >
                 {filters.location === '' && (
                   <div className="p-4 border-b-2 border-[#e8d5c4]">
                     <p className="text-xs font-bold text-[#8b6f47] uppercase tracking-wide mb-3">{t('popularDestinations') || 'Popular Destinations'}</p>
@@ -295,7 +319,15 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
                           e.stopPropagation();
                           selectDestination(dest);
                         }}
-                        className="w-full text-left px-4 py-3 hover:bg-[#f5ebe0] rounded-xl text-sm md:text-base font-bold text-[#4a3626] flex items-center gap-3 transition-colors"
+                        className="w-full text-left px-4 py-3 hover:bg-[#f5ebe0] rounded-xl text-sm md:text-base font-bold text-[#4a3626] flex items-center gap-3 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                        role="option"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectDestination(dest);
+                          }
+                        }}
                       >
                         <span className="text-xl">📍</span>
                         {dest.label}
@@ -312,7 +344,15 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
                           e.stopPropagation();
                           selectDestination(s);
                         }}
-                        className="w-full text-left px-4 py-3 hover:bg-[#f5ebe0] rounded-xl text-sm md:text-base font-bold text-[#4a3626] flex items-center gap-3 transition-colors"
+                        className="w-full text-left px-4 py-3 hover:bg-[#f5ebe0] rounded-xl text-sm md:text-base font-bold text-[#4a3626] flex items-center gap-3 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                        role="option"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            selectDestination(s);
+                          }
+                        }}
                       >
                         <span className="text-xl">🔍</span>
                         {s.label}
@@ -336,7 +376,12 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
                 : 'Choose dates'}
             </div>
             {showDateOptions && (
-              <div ref={dateDropdownRef} className="absolute left-0 right-0 md:left-auto md:right-auto mt-2 w-full md:w-80 bg-white border-2 border-[#d5b9a5] rounded-2xl shadow-depth-xl z-50 p-4">
+              <div
+                ref={dateDropdownRef}
+                className="absolute left-0 right-0 md:left-auto md:right-auto mt-2 w-full md:w-96 bg-white border-2 border-[#d5b9a5] rounded-2xl shadow-depth-xl z-50 p-4 animate-dropdown-appear"
+                role="dialog"
+                aria-label="Date selection"
+              >
                 <p className="text-xs font-bold text-[#8b6f47] uppercase tracking-wide mb-3">{t('quickSelect')}</p>
                 <div className="space-y-2 mb-4">
                   <button
@@ -344,11 +389,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
                       e.stopPropagation();
                       selectFlexibleDates('weekend');
                     }}
-                    className="w-full text-left px-4 py-3 bg-[#f5ebe0] hover:bg-[#e8d5c4] rounded-xl text-base font-bold text-[#4a3626] transition-colors"
+                    className="w-full text-left px-4 py-3 bg-[#f5ebe0] hover:bg-gradient-to-r hover:from-[#8b6f47] hover:to-[#6b5742] rounded-xl text-base font-bold text-[#4a3626] hover:text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:shadow-md"
                   >
                     <div className="flex justify-between items-center">
                       <span>🎉 {t('thisWeekend') || 'This Weekend'}</span>
-                      <span className="text-xs text-[#8b6f47]">{t('friSun') || 'Fri-Sun'}</span>
+                      <span className="text-xs">{t('friSun') || 'Fri-Sun'}</span>
                     </div>
                   </button>
                   <button
@@ -356,11 +401,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
                       e.stopPropagation();
                       selectFlexibleDates('week');
                     }}
-                    className="w-full text-left px-4 py-3 bg-[#f5ebe0] hover:bg-[#e8d5c4] rounded-xl text-base font-bold text-[#4a3626] transition-colors"
+                    className="w-full text-left px-4 py-3 bg-[#f5ebe0] hover:bg-gradient-to-r hover:from-[#8b6f47] hover:to-[#6b5742] rounded-xl text-base font-bold text-[#4a3626] hover:text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:shadow-md"
                   >
                     <div className="flex justify-between items-center">
                       <span>📅 {t('nextWeek') || 'Next Week'}</span>
-                      <span className="text-xs text-[#8b6f47]">{t('days7') || '7 days'}</span>
+                      <span className="text-xs">{t('days7') || '7 days'}</span>
                     </div>
                   </button>
                   <button
@@ -368,11 +413,11 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
                       e.stopPropagation();
                       selectFlexibleDates('month');
                     }}
-                    className="w-full text-left px-4 py-3 bg-[#f5ebe0] hover:bg-[#e8d5c4] rounded-xl text-base font-bold text-[#4a3626] transition-colors"
+                    className="w-full text-left px-4 py-3 bg-[#f5ebe0] hover:bg-gradient-to-r hover:from-[#8b6f47] hover:to-[#6b5742] rounded-xl text-base font-bold text-[#4a3626] hover:text-white transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] hover:shadow-md"
                   >
                     <div className="flex justify-between items-center">
                       <span>🌙 {t('nextMonth') || 'Next Month'}</span>
-                      <span className="text-xs text-[#8b6f47]">{t('days7') || '7 days'}</span>
+                      <span className="text-xs">{t('days7') || '7 days'}</span>
                     </div>
                   </button>
                 </div>
@@ -448,12 +493,14 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
           <div className="px-2 md:px-4 py-2 flex items-center justify-center md:justify-start">
             <button
               onClick={handleSearch}
-              className="bg-gradient-to-r from-[#8b6f47] to-[#6b5742] text-white rounded-xl md:rounded-2xl px-4 py-3 md:px-8 md:py-4 hover:shadow-depth-xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 font-black text-base md:text-lg w-full md:w-auto"
+              className="group bg-gradient-to-r from-[#8b6f47] to-[#6b5742] text-white rounded-full px-6 py-3 md:px-10 md:py-5 hover:shadow-depth-xl hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 font-black text-base md:text-lg w-full md:w-auto relative overflow-hidden"
+              aria-label="Search for RVs"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5" viewBox="0 0 20 20" fill="currentColor">
+              <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 md:h-6 md:w-6 relative z-10" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
               </svg>
-              <span>{t('search')}</span>
+              <span className="relative z-10">{t('search')}</span>
             </button>
           </div>
         </div>
@@ -647,6 +694,21 @@ const SearchBar: React.FC<SearchBarProps> = ({ onSearch }) => {
             opacity: 1;
             transform: translateY(0);
           }
+        }
+
+        @keyframes dropdown-appear {
+          from {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.98);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        .animate-dropdown-appear {
+          animation: dropdown-appear 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
       `}</style>
     </div>
