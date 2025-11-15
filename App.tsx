@@ -15,6 +15,9 @@ import AdminDashboard from './pages/AdminDashboardEnhanced';
 import MyBookings from './pages/MyBookings';
 import HostDashboard from './pages/HostDashboard';
 import HostAddVehicle from './pages/HostAddVehicle';
+import AboutPage from './pages/AboutPage';
+import HelpPage from './pages/HelpPage';
+import ContactPage from './pages/ContactPage';
 import { I18nProvider, useI18n } from './contexts/I18nContext';
 import type { Vehicle } from './types';
 
@@ -99,6 +102,11 @@ const AppContent: React.FC = () => {
           <Route path="/my-bookings" element={<MyBookings />} />
           <Route path="/host/dashboard" element={<HostDashboard />} />
           <Route path="/host/add-vehicle" element={<HostAddVehicle />} />
+
+          {/* Info Pages */}
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/help" element={<HelpPage />} />
+          <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </main>
       <Footer />
