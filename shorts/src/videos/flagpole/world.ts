@@ -2,6 +2,7 @@
 // unfurling, waving), the window lights, the telescope view targets, the shop cut-out, the painted window, the four
 // far poles and the cast. update(id, f, camera) poses everything for shot `id` at frame f (pure function of id + f).
 import * as THREE from "three";
+import { getInputProps } from "remotion";
 import { V, lam, Ray, Kit, Batch, boxGeo } from "./build";
 import { ctex, cloudHD } from "./paint";
 import { Pen, bodyFront, SALESMAN } from "./toon";
@@ -150,7 +151,8 @@ export class World {
     this.hemi = new THREE.HemisphereLight("#cfe6ff", "#6c5c8c", 1.1);
     this.sun = new THREE.DirectionalLight("#fff0d6", 2.6);
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(4096, 4096);
+    const sm = (getInputProps() as { post?: { shadow?: number } }).post?.shadow ?? 4096;
+    this.sun.shadow.mapSize.set(sm, sm);
     this.fill = new THREE.DirectionalLight("#9fb8ff", 0.35);
     R.add(this.hemi, this.sun, this.sun.target, this.fill, this.fill.target);
     this.cloudMaps = { day: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.day.cloud)), golden: [0, 1, 2, 3].map((k) => cloudHD(k, LOOK.golden.cloud)) };

@@ -71,7 +71,7 @@ const Inner: React.FC<{ id: number; kit: Kit }> = ({ id, kit }) => {
       on.grade ? <primitive key="grade" object={fx.grade} dispose={null} /> : null,
       on.grain ? <primitive key="grain" object={fx.grain} dispose={null} /> : null,
     ].filter(Boolean) as JSX.Element[];
-    return <EffectComposer multisampling={4}>{kids}</EffectComposer>;
+    return <EffectComposer multisampling={(getInputProps() as { post?: { msaa?: number } }).post?.msaa ?? 4}>{kids}</EffectComposer>;
   }, [fx, on]);
   const cam = camera as THREE.PerspectiveCamera;
   target.copy(world.update(id, f, cam, scene));
