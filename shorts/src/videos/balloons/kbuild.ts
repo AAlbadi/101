@@ -91,12 +91,12 @@ export const buildDMZ = (root: THREE.Object3D, rays: Ray[]) => {
   b.add(flat(-3000, 3000, -236, 236, 0.005, 600, 47.2), wild);
   // patrol roads just inside both fences: two pale lines that draw the strip from the air
   const patrol = lam("patrol", () => ({ map: rep2(dirtTex(), 1, 1), color: "#efe3c8" }));
-  for (const zf of [-1, 1]) b.add(flat(-3000, 3000, zf > 0 ? 222 : -230, zf > 0 ? 230 : -222, 0.012, 750, 2), patrol);
+  for (const zf of [-1, 1]) b.add(flat(-3000, 3000, zf > 0 ? 222 : -230, zf > 0 ? 230 : -222, 0.04, 750, 2), patrol);
   // ---- the demarcation line: a concrete kerb where the soldiers stand, yellow marker posts along it ----
   const conc = lam("kerb", () => ({ map: stoneHD("kerbHD", ["#d8d4cb", "#cfcac0", "#e0dcd3", "#c9c3b8"], "#a9a294") }));
   b.add(boxGeo(V(-30, 0, -0.3), V(30, 0.16, 0.3), 2), conc);
-  b.add(flat(-30, 30, -6, -0.3, 0.012, 15, 1.4), lam("gravelS", () => ({ map: rep2(dirtTex(), 1, 1), color: "#e8e2d6" })));
-  b.add(flat(-30, 30, 0.3, 6, 0.012, 15, 1.4), lam("gravelN", () => ({ map: rep2(dirtTex(), 1, 1), color: "#d9d3c6" })));
+  b.add(flat(-30, 30, -6, -0.3, 0.04, 15, 1.4), lam("gravelS", () => ({ map: rep2(dirtTex(), 1, 1), color: "#e8e2d6" })));
+  b.add(flat(-30, 30, 0.3, 6, 0.04, 15, 1.4), lam("gravelN", () => ({ map: rep2(dirtTex(), 1, 1), color: "#d9d3c6" })));
   const post = lam("mpost", () => ({ color: "#6b6b66" })), plate = lam("mplate", () => ({ color: "#f2c230" }));
   for (let x = -1500; x <= 240; x += 30) {
     if (Math.abs(x) < 35) continue;
@@ -111,9 +111,9 @@ export const buildDMZ = (root: THREE.Object3D, rays: Ray[]) => {
     for (let x = -1500; x <= 1500; x += 6) b.add(boxGeo(V(x - 0.02, 3.35, zf - 0.3), V(x + 0.02, 3.4, zf + 0.3)), wire);
   }
   // ---- South village ----
-  b.add(flat(-62, 52, -129.5, -126.5, 0.014, 38, 1), lam("road", () => ({ map: rep2(dirtTex(), 1, 1) })));
-  b.add(flat(-4, -1, -230, -126.5, 0.014, 1, 34), lam("road", () => ({ map: rep2(dirtTex(), 1, 1) })));
-  b.add(flat(18, 42, -90, -66, 0.016, 6, 6), lam("plaza", () => ({ map: stoneHD("plazaHD", ["#ddd6c8", "#d3cbbb", "#e4ddd0", "#cbc2b1"], "#ada392") })));
+  b.add(flat(-62, 52, -129.5, -126.5, 0.04, 38, 1), lam("road", () => ({ map: rep2(dirtTex(), 1, 1) })));
+  b.add(flat(-4, -1, -230, -126.5, 0.04, 1, 34), lam("road", () => ({ map: rep2(dirtTex(), 1, 1) })));
+  b.add(flat(18, 42, -90, -66, 0.04, 6, 6), lam("plaza", () => ({ map: stoneHD("plazaHD", ["#ddd6c8", "#d3cbbb", "#e4ddd0", "#cbc2b1"], "#ada392") })));
   SOUTH_HOUSES.forEach(([x, z], i) => house(b, x, z, 0, 9, 7, 3.4, i, 0, KSTYLES[i % KSTYLES.length]));
   // paddies east and west of the village: water + seedlings in cells, dikes between
   const pad = lam("paddy", () => ({ map: rep2(paddyTex(), 1, 1) })), dike = lam("dike", () => ({ map: rep2(dirtTex(), 1, 1), color: "#c2b08a" }));
@@ -147,8 +147,8 @@ export const buildDMZ = (root: THREE.Object3D, rays: Ray[]) => {
   b.add(quad(V(sx + 1.1, 3.0, sz + 0.1), V(sx + 1.1, 3.0, sz - 6.1), V(sx, 3.7, sz - 6.1), V(sx, 3.7, sz + 0.1), 3, 1), aw);
   for (const z of [sz + 0.4, sz - 6.4]) b.add(boxGeo(V(sx + 2.2, 0, z - 0.06), V(sx + 2.32, 1.0, z + 0.06)), lam("bollard", () => ({ color: "#6e4b33" })));
   // ---- North village ----
-  b.add(flat(-75, 72, 107.5, 122.5, 0.014, 30, 3), lam("nstreet", () => ({ map: rep2(dirtTex(), 1, 1), color: "#e6e0d4" })));
-  b.add(flat(13, 23, 60, 107.5, 0.014, 2, 10), lam("nstreet", () => ({ map: rep2(dirtTex(), 1, 1), color: "#e6e0d4" })));
+  b.add(flat(-75, 72, 107.5, 122.5, 0.04, 30, 3), lam("nstreet", () => ({ map: rep2(dirtTex(), 1, 1), color: "#e6e0d4" })));
+  b.add(flat(13, 23, 60, 107.5, 0.04, 2, 10), lam("nstreet", () => ({ map: rep2(dirtTex(), 1, 1), color: "#e6e0d4" })));
   BLOCKS.forEach((bl, i) => {
     block(b, bl, String(i));
     if (bl.blankEast) b.add(quad(V(bl.x + bl.w / 2 + 0.01, 0, bl.z + bl.d / 2), V(bl.x + bl.w / 2 + 0.01, 0, bl.z - bl.d / 2), V(bl.x + bl.w / 2 + 0.01, bl.h, bl.z - bl.d / 2), V(bl.x + bl.w / 2 + 0.01, bl.h, bl.z + bl.d / 2)),
@@ -193,10 +193,10 @@ export const buildDMZ = (root: THREE.Object3D, rays: Ray[]) => {
   b.add(boxGeo(V(-22.4, 0, 68.2), V(-21.2, 0.8, 69.3)), lam("crate", () => ({ color: "#a37a4c" })));
   b.add(flat(-26, 6, 62, 80, 0.05, 6, 4), lam("yard", () => ({ map: rep2(dirtTex(), 1, 1), color: "#ddd6c8" })));
   // the activists' field: a farm track along the south fence
-  b.add(flat(AF[0] - 40, AF[0] + 40, AF[2] - 2.2, AF[2] + 0.4, 0.013, 16, 1), lam("road", () => ({ map: rep2(dirtTex(), 1, 1) })));
+  b.add(flat(AF[0] - 40, AF[0] + 40, AF[2] - 2.2, AF[2] + 0.4, 0.04, 16, 1), lam("road", () => ({ map: rep2(dirtTex(), 1, 1) })));
   // ---- the presidential office: a long white block, a lawn, a hedge, a flagpole (the flag is posed in world.ts) ----
   const ow = 64, oh = 15, od = 20, ox = OFF[0], oz = OFF[2];
-  b.add(flat(ox - 70, ox + 70, oz + od / 2, oz + 90, 0.012, 140 / 8, 80 / 8), lam("lawn", () => ({ map: rep2(grassHD(), 1, 1), color: "#b6d98c" })));
+  b.add(flat(ox - 70, ox + 70, oz + od / 2, oz + 90, 0.04, 140 / 8, 80 / 8), lam("lawn", () => ({ map: rep2(grassHD(), 1, 1), color: "#b6d98c" })));
   b.add(quad(V(ox - ow / 2, 0, oz + od / 2), V(ox + ow / 2, 0, oz + od / 2), V(ox + ow / 2, oh, oz + od / 2), V(ox - ow / 2, oh, oz + od / 2)), lam("offF", () => ({ map: officeFacade(ow, oh) })));
   b.add(boxGeo(V(ox - ow / 2, 0, oz - od / 2), V(ox + ow / 2, oh, oz + od / 2 - 0.02), 0, false), lam("offWall", () => ({ color: "#e8e6e0" })));
   b.add(boxGeo(V(ox - ow / 2 - 0.5, oh, oz - od / 2 - 0.5), V(ox + ow / 2 + 0.5, oh + 0.7, oz + od / 2 + 0.5)), lam("offCap", () => ({ color: "#cfd3d8" })));
