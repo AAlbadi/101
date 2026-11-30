@@ -191,7 +191,7 @@ export const buildDMZ = (root: THREE.Object3D, rays: Ray[]) => {
   b.add(cyl(V(SOCK[0], 0, SOCK[2]), V(SOCK[0], 6.2, SOCK[2]), 0.07, 0.05, 8), lam("sockPole", () => ({ color: "#b7bcc2" })));
   b.add(boxGeo(V(-24, 0, 68), V(-22.6, 0.9, 69.2)), lam("crate", () => ({ color: "#a37a4c" })));
   b.add(boxGeo(V(-22.4, 0, 68.2), V(-21.2, 0.8, 69.3)), lam("crate", () => ({ color: "#a37a4c" })));
-  b.add(flat(-26, 6, 62, 80, 0.013, 6, 4), lam("yard", () => ({ map: rep2(dirtTex(), 1, 1), color: "#ddd6c8" })));
+  b.add(flat(-26, 6, 62, 80, 0.05, 6, 4), lam("yard", () => ({ map: rep2(dirtTex(), 1, 1), color: "#ddd6c8" })));
   // the activists' field: a farm track along the south fence
   b.add(flat(AF[0] - 40, AF[0] + 40, AF[2] - 2.2, AF[2] + 0.4, 0.013, 16, 1), lam("road", () => ({ map: rep2(dirtTex(), 1, 1) })));
   // ---- the presidential office: a long white block, a lawn, a hedge, a flagpole (the flag is posed in world.ts) ----
