@@ -1,4 +1,4 @@
-# Trash Balloons vs. K-Pop Speakers — script v1 (awaiting approval)
+# Trash Balloons vs. K-Pop Speakers — script v1 (approved 2026-11-30)
 
 ## Facts (sources)
 - May–June 2024: activists in the South (Park Sang-hak's group) floated balloons north with ~200,000 leaflets, USB sticks of K-pop and K-dramas, and one-dollar bills. (AP/Yahoo; Wikipedia: Balloon propaganda campaigns in Korea)

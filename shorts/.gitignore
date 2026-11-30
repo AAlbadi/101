@@ -3,3 +3,4 @@ out/
 *.mp3
 *.wav
 !flagpole/voice/*.wav
+!balloons/voice/voice.wav
