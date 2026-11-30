@@ -120,7 +120,7 @@ export const balloonsAt = (id: number, f: number): Balloon[] => {
     case 2: { // the activists' balloon: held, released on "floated", rising north; later over the North village it bursts
       if (f < 200) {
         const t = Math.max(0, f - 151) / FPS, up = 1.1 * t * t + 1.0 * t;
-        out.push(B([AF[0] - 0.52, 6.49 + up, AF[2] + 0.81 + 2.2 * t * t], 2.2, 1, 7, f, t > 0 ? 0.05 : 0.015));
+        out.push(B([AF[0] - 1.15, 5.86 + up, AF[2] + 0.44 + 2.2 * t * t], 2.2, 1, 7, f, t > 0 ? 0.05 : 0.015));
       } else out.push({ ...B([16.5, 15 - 0.5 * (f - 200) / FPS, 119], 2.2, 1, 7, f, 0.05), burst: f >= 212 });
       break;
     }
@@ -152,7 +152,7 @@ export const balloonsAt = (id: number, f: number): Balloon[] => {
     case 13: case 15: break;
     case 16: { // one last balloon drifting away high over the line
       const t = (f - 1935) / FPS;
-      out.push(B([-30 + 1.5 * t, 34 + 0.3 * t, -12 - 1.0 * t], 1, 0, 11, f, 0.08));
+      out.push(B([-18 + 0.8 * t, 12 + 0.2 * t, -9 - 0.2 * t], 1, 0, 11, f, 0.08));
       break;
     }
   }
@@ -202,9 +202,9 @@ const balloon0 = (id: number, f: number) => balloonsAt(id, f)[0].p;
 
 // 1: side-on MS of the two soldiers at the line (bag splats between them) -> over the North soldier's shoulder: the speakers
 const S1a = (f: number) => dolly([5.4, 1.4, 0.0], [0, 1.25, 0], pushK(f, 0, 0.0025, 0.006, 30), { fov: 42 });
-const S1b = (f: number) => dolly([1.5, 1.5, 4.4], [-0.6, 3.6, -14], pushK(f, 56, 0.002, 0.007, 30), { fov: 50, roll: 0.035 });
+const S1b = (f: number) => dolly([1.0, 1.5, 4.4], [-1.2, 3.6, -14], pushK(f, 56, 0.002, 0.007, 30), { fov: 50, roll: 0.035 });
 // 2: the activists' field: MS, then tilt up after the balloon -> the North village street, papers raining
-const S2a = (f: number) => dolly([AF[0] + 4.6, 1.45, AF[2] - 5.6], [AF[0] + 0.6, 2.1, AF[2] + 1.2], pushK(f, 89, 0.0022), { fov: 44 });
+const S2a = (f: number) => dolly([AF[0] + 4.9, 1.45, AF[2] - 6.2], [AF[0] - 0.1, 2.1, AF[2] + 0.9], pushK(f, 89, 0.0022), { fov: 44 });
 const S2b = (f: number) => ({ pos: [AF[0] + 4.4, 1.3, AF[2] - 5.8] as V3, look: add(balloon0(2, Math.min(f, 199)), [0, -2, 0]), fov: 46, roll: -0.03 });
 const S2c = (f: number) => dolly([STREET[0] + 3.4, 1.3, STREET[2] - 8.5], [STREET[0] - 1.0, 9.5, STREET[2] + 4], pushK(f, 200, 0.0016), { fov: 58 });
 const S2d = (f: number) => dolly([STREET[0] + 1.6, 1.55, STREET[2] - 3.4], [STREET[0] - 0.1, 1.45, STREET[2] + 0.1], pushK(f, 270, 0.0026), { fov: 40, roll: 0.03 });

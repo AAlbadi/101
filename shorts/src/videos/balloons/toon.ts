@@ -654,8 +654,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     drawArm(a);
     const [hx, hy] = a.pts[2];
     if (Array.isArray(prop) && prop[0] === "dandelion") {
-      const k = clamp(prop[1], 0, 1), top: P2 = [hx - 26 * u, hy - 62 * u];
-      p.stroke(curve([hx, hy], [hx - 8 * u, hy - 32 * u], top), 3.2 * u, "#5a9a3a");
+      const k = clamp(prop[1], 0, 1), top: P2 = [hx + 40 * u, hy - 54 * u];
+      p.stroke(curve([hx, hy], [hx + 14 * u, hy - 30 * u], top), 3.2 * u, "#5a9a3a");
       if (k > 0.02) {
         const rr = 24 * u * (0.45 + 0.55 * k);
         p.ell(top[0], top[1], rr, rr, "#ffffff", 2.4 * u);
@@ -1122,9 +1122,16 @@ export const fxUSB = (p: Pen, u: number) => {
 /** a howling wolf's head in profile (dark silhouette with a pale muzzle line) on a 400 x 400 canvas */
 export const fxWolf = (p: Pen, u: number) => {
   const g = p.g; g.save(); g.globalAlpha = Math.min(1, u * 5, (1 - u) * 4);
-  p.poly([[110, 380], [130, 250], [100, 150], [150, 170], [170, 110], [200, 160], [250, 120], [330, 40], [340, 70], [290, 150], [300, 200], [260, 230], [250, 300], [280, 380]], "#4a4a62", 8);
-  p.dot(210, 175, 9, "#ffd84a");
-  p.stroke([[330, 52], [272, 140]], 4, "#c9c6d8");
+  const FUR = "#5d6180", PALE = "#c9cbe0";
+  // howling wolf, head thrown back, snout to the upper right, mouth open
+  p.poly([[110, 395], [96, 270], [118, 190], [140, 160], [132, 78], [182, 136], [204, 92], [226, 146], [252, 150], [338, 62], [362, 74],
+    [318, 128], [282, 162], [338, 140], [346, 156], [290, 206], [262, 236], [256, 300], [284, 395]], FUR, 9);
+  p.poly([[338, 62], [362, 74], [318, 128], [282, 162], [272, 150]], PALE, 0);
+  p.poly([[290, 206], [262, 236], [256, 300], [238, 250]], PALE, 0);
+  p.dot(360, 70, 9, INK);
+  p.stroke([[198, 172], [222, 166]], 6);
+  p.poly([[150, 140], [138, 96], [172, 134]], "#3b3e56", 0);
+  for (const k of [0, 1, 2]) p.arc(372, 40, 30 + k * 22, 24 + k * 18, 200, 300, 6, "#ffffff");
   g.restore();
 };
 /** two grinding cogs with sparks on a 400 x 400 canvas */

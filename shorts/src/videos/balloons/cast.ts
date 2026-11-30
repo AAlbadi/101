@@ -322,8 +322,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       const ex: Expr = f >= 47 - 2 ? "shock" : "stern";
       if (f < 56) soldiers(ex, ex);
       else stand(out, cam, t, 1, SK_SOLDIER, "sk", 0, 0.16, -0.62, { mode: "stand", expr: "grin" }, [0, 1], { mode: "stand", expr: "grin" });
-      drop(out, f, "bagfall", 400, 400, () => (pp) => fxBag(pp, 1), [0.3, 5.5, 0.1], [0.15, 0.55, 0.05], 36, 47, 0.8, 0.8, 0);
-      if (f >= 47) { bag(out, 0.15, 0.16, 0.05, 1, 0.75); spill(out, 0.2, 0.16, 0.1, 1, 1.4); }
+      drop(out, f, "bagfall", 400, 400, () => (pp) => fxBag(pp, 0), [0.3, 5.5, 0.1], [0.15, 0.55, 0.05], 36, 47, 0.8, 0.8, 0);
+      if (f >= 47) { bag(out, 0.15, 0.16, 0.05, 0, 0.75); spill(out, 0.2, 0.16, 0.1, 0, 1.4); }
       burst(out, f, 47, 0.15, 0.6, 0.05, 1.3);
       if (f >= 56) blast(out, t, 22, 14, 0.85);
       break;
@@ -332,7 +332,7 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       if (f < 200) { // two activists; one holds the bundle up until "floated"
         const held = f < 151 - 2;
         stand(out, cam, t, 3, ACTIVIST(0), "ac0", AF[0] - 0.2, 0, AF[2] + 1.0, { mode: "stand", expr: held ? "smile" : "grin", wave: held ? 1 : q(Math.sin(t * 9), 30) });
-        stand(out, cam, t, 4, ACTIVIST(1), "ac1", AF[0] + 1.3, 0, AF[2] + 0.3, { mode: "stand", expr: held ? "smile_closed" : "laugh", wave: held ? undefined : q(Math.sin(t * 8 + 1), 30) });
+        stand(out, cam, t, 4, ACTIVIST(1), "ac1", AF[0] + 0.7, 0, AF[2] + 1.6, { mode: "stand", expr: held ? "smile_closed" : "laugh", wave: held ? undefined : q(Math.sin(t * 8 + 1), 30) });
       } else {
         const b = balloonsAt(2, f)[0].p;
         papers(out, f, [b[0], b[1] - 2.6, b[2]]);
