@@ -149,7 +149,7 @@ export class World {
     this.envW = mk(env, lam("envW", () => ({ color: "#eef1f2" })));
     this.envB = mk(env, lam("envB", () => ({ color: "#9cc8ec" })), 8);
     this.strs = mk(new THREE.CylinderGeometry(0.02, 0.02, 1, 5).translate(0, -0.5, 0), lam("bstring", () => ({ color: "#6b6660" })));
-    const bagG = new THREE.IcosahedronGeometry(1, 1);
+    const bagG = new THREE.SphereGeometry(1, 16, 12);
     { const pos = bagG.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), k = 1 + 0.12 * Math.sin(x * 7 + y * 5) * Math.cos(z * 6); pos.setXYZ(i, x * k * (1 - 0.25 * Math.max(0, y)), y * k, z * k * (1 - 0.25 * Math.max(0, y))); } bagG.computeVertexNormals(); }
     this.bags = mk(bagG, lam("bag", () => ({ color: "#ffffff" })));
     this.bundles = mk(new THREE.BoxGeometry(1, 1, 1), lam("bundle", () => ({ color: "#d9c49a" })), 8);
@@ -171,14 +171,14 @@ export class World {
     lb.build(this.lever); this.lever.position.set(...LEVER); R.add(this.lever);
     // ---- the wind sock (striped cone) at the launch yard ----
     const sockTex = ctex("sockTex", 256, 64, (g) => { for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? "#f6f4ef" : "#e0532f"; g.fillRect(i * 52, 0, 52, 64); } });
-    const sockM = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.36, 1.9, 18, 1, true).rotateZ(Math.PI / 2).translate(0.95, 0, 0), lam("sock", () => ({ map: sockTex, side: THREE.DoubleSide })));
+    const sockM = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.55, 2.8, 20, 1, true).rotateZ(Math.PI / 2).translate(1.4, 0, 0), lam("sock", () => ({ map: sockTex, side: THREE.DoubleSide })));
     sockM.castShadow = true; this.sock.add(sockM); this.sock.position.set(SOCK[0], 5.9, SOCK[2]); R.add(this.sock);
     // ---- the North's trash heap (golden shot): a mound of bags ----
     const hb = new Batch(), heapG = new THREE.SphereGeometry(1, 16, 12);
     { const pos = heapG.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), k = 1 + 0.1 * Math.sin(x * 5 + y * 4) * Math.cos(z * 4); pos.setXYZ(i, x * k, y * k * 0.85, z * k); } heapG.computeVertexNormals(); }
     for (let i = 0; i < 70; i++) {
       const a = hash(i, 1) * Math.PI * 2, r = 3.6 * Math.sqrt(hash(i, 2)), h = Math.max(0, 2.6 * (1 - r / 3.9)) * (0.6 + 0.4 * hash(i, 3)), s2 = 0.45 + 0.25 * hash(i, 4);
-      hb.add(heapG, lam("heapBag" + (i % 4), () => ({ color: BAGCOLS[i % 4] })), new THREE.Matrix4().compose(V(HEAP[0] + r * Math.cos(a), h + s2 * 0.7, HEAP[2] + 0.8 * r * Math.sin(a)), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), a), V(s2, s2, s2)));
+      hb.add(heapG, lam("heapBag" + (i % 3), () => ({ color: ["#2c2f36", "#6f7b4a", "#3a3530"][i % 3] })), new THREE.Matrix4().compose(V(HEAP[0] + r * Math.cos(a), h + s2 * 0.7, HEAP[2] + 0.8 * r * Math.sin(a)), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), a), V(s2, s2, s2)));
     }
     hb.build(this.heap); this.heap.traverse((o) => { o.castShadow = true; o.receiveShadow = true; }); R.add(this.heap);
     // ---- the flag on the presidential lawn ----
@@ -267,7 +267,7 @@ export class World {
         bsc.set(1, Ls, 1); this.strs.setMatrixAt(ns++, this.m4.compose(bottom, bq, bsc));
         const bc = bottom.clone().add(V(dx * (Ls + hh2), dy * (Ls + hh2), 0));
         if (b.kind) { bsc.set(bs, bs * 0.8, bs * 0.7); this.bundles.setMatrixAt(nd++, this.m4.compose(bc, bq, bsc)); }
-        else { bsc.set(bs, bs, bs); this.bags.setMatrixAt(ng, this.m4.compose(bc, bq, bsc)); this.bags.setColorAt(ng++, col.set(BAGCOLS[b.bag])); }
+        else { bsc.set(bs, bs, bs); this.bags.setMatrixAt(ng, this.m4.compose(bc, bq, bsc)); this.bags.setColorAt(ng++, col.set(BAGCOLS[b.bag % 2 ? 3 : 0])); }
       }
     }
     this.envW.count = nw; this.envB.count = nb; this.strs.count = ns; this.bags.count = ng; this.bundles.count = nd;
@@ -277,10 +277,10 @@ export class World {
     this.cones.forEach((g, k) => { const pump = on ? 0.5 + 0.5 * Math.sin(f * 1.9 + k * 1.3) : 0; g.scale.set(1, 1, 1 + 0.35 * pump); g.position.z = SPK[2] + 0.84 + 0.05 * pump; });
     this.lever.rotation.set(leverAt(id, f), 0, 0);
     const sk = sockAt(id, f);
-    this.sock.rotation.set(0, -sk.yaw, -(1 - sk.full) * 1.0);
+    this.sock.rotation.set(0, sk.yaw, -(1 - sk.full) * 1.0);
     this.heap.visible = id === 9;
     this.oFlag.mesh.visible = id === 6;
-    if (id === 6) this.oFlag.pose(V(OFF[0] + 14, 13.7, OFF[2] + 24), V(-1, 0, 0.35).normalize(), 3.0, 2.0, 1, t, 0.07, 0.04, 0.5);
+    if (id === 6) this.oFlag.pose(V(OFF[0] - 2, 12.8, OFF[2] + 18), V(1, 0, 0.3).normalize(), 3.0, 2.0, 1, t, 0.07, 0.04, 0.5);
     // ---- cast + effects ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = stage(id, t, { pos: cam.position, right });

@@ -24,7 +24,7 @@ export const LS: V3 = [-20, 0, 84];      // the North's loudspeaker tower
 export const OP: V3 = [-12, 0, -80];     // (old observation post, kept as scenery)
 export const SHOP: V3 = [-34, 0, -149.45]; // (the village shop, scenery)
 export const LY: V3 = [-8, 0, 72];       // the North's launch yard
-export const SOCK: V3 = [-15.5, 0, 69];  // wind sock pole at the launch yard
+export const SOCK: V3 = [-6.6, 0, 77];   // wind sock pole at the launch yard (upper centre of the yard shots)
 export const AF: V3 = [41, 0, -262];     // activists' field (outside the south fence)
 export const FARM: V3 = [14.5, 0, -104]; // the farmer under the trash rain (South village)
 export const HOME: V3 = [0, 0, -119];    // the farmer's house (front faces +z at z = -115.5)
@@ -82,9 +82,9 @@ export const NORTH_QUIET = 1913;
 export const northOn = (id: number, f: number) => id === 13 || (id === 15 && f < NORTH_QUIET);
 /** wind sock: angle of the sock about y (0 = streaming toward +x; -PI/2 = toward -z = south) and how full it is */
 export const sockAt = (id: number, f: number) => {
-  if (id === 12) { const k = smooth((f - 1398) / 20); return { yaw: 0.4 - k * (0.4 + Math.PI / 2) + 0.06 * Math.sin(f * 0.3), full: 0.55 + 0.45 * k }; }
-  if (id === 3) return { yaw: -Math.PI / 2 + 0.06 * Math.sin(f * 0.3), full: 1 };
-  return { yaw: 0.4, full: 0.55 };
+  if (id === 12) { const k = smooth((f - 1398) / 20); return { yaw: -0.79 + k * 3.0 + 0.06 * Math.sin(f * 0.3), full: 0.5 + 0.5 * k }; }
+  if (id === 3) return { yaw: 2.21 + 0.06 * Math.sin(f * 0.3), full: 1 };
+  return { yaw: -0.79, full: 0.5 };
 };
 
 // ---------------- balloons ----------------
@@ -134,7 +134,7 @@ export const balloonsAt = (id: number, f: number): Balloon[] => {
       if (f < 640) flock(out, f, 90 + Math.min(150, Math.floor((f - 559) * 2.2)), 559, -150, 170, -190, 40, 20, 75, 3, 2);
       else { // one drifts over the lawn; its bag drops on "landed"
         const t = (f - 640) / FPS;
-        out.push({ ...B([OFF[0] - 12 + 3 * t, 26, OFF[2] + 22 - 2 * t], 1, 0, 3, f), burst: f >= 646 });
+        out.push({ ...B([OFF[0] - 9 + 3 * t, 26, OFF[2] + 24 - 2 * t], 1, 0, 3, f), burst: f >= 646 });
         flock(out, f, 6, 640, OFF[0] - 60, OFF[0] + 60, OFF[2] - 40, OFF[2] + 60, 40, 60, 2, 4);
       }
       break;
@@ -213,7 +213,7 @@ const YARD = (f: number, f0: number) => dolly([LY[0] + 3.6, 1.6, LY[2] - 12.5], 
 const YARDUP = (id: number) => (f: number) => ({ pos: [LY[0] + 3.0, 1.3, LY[2] - 10.6] as V3, look: add(balloonsAt(id, f)[1].p, [0, 0.5, 0]), fov: 52, roll: 0.03 });
 // 4: high over the south fence looking north at the flock -> the farmer looking up into the trash rain
 const S4a = (f: number) => dolly([12, 34, -70], [0, 40, 60], pushK(f, 370, 0.0016), { fov: 56 });
-const S4b = (f: number) => dolly([FARM[0] + 1.7, 0.95, FARM[2] + 3.9], [FARM[0] - 0.2, 2.5, FARM[2] - 0.5], pushK(f, 400, 0.002, 0.006, 30), { fov: 50, roll: -0.03 });
+const S4b = (f: number) => dolly([FARM[0] + 1.5, 1.35, FARM[2] + 3.3], [FARM[0] + 0.1, 1.55, FARM[2] - 0.2], pushK(f, 400, 0.002, 0.006, 30), { fov: 50, roll: -0.03 });
 // 5: the gift-wrapped bag on the ground
 const S5a = (f: number) => dolly([FARM[0] + 2.4, 0.85, FARM[2] + 3.0], [FARM[0] + 0.9, 0.75, FARM[2] - 0.2], pushK(f, 480, 0.0025, 0.007, 30), { fov: 42 });
 // 6: wide over the South village, the sky thick with balloons -> the presidential lawn
@@ -244,6 +244,7 @@ const S14b = (f: number) => dolly([HOME[0] + 2.6, 1.7, HOME[2] + 11.6], [HOME[0]
 // 15: the lever thrown down (wide with the wall) -> the North's tower falls quiet
 const S15a = (f: number) => dolly([CB[0] + 5.6, 2.1, CB[2] + 9.6], [CB[0] - 3.6, 2.6, CB[2] - 0.6], pushK(f, 1776, 0.002, 0.006, 30), { fov: 50 });
 const S15b = (f: number) => dolly([LS[0] + 7.5, 1.6, LS[2] - 13.5], [LS[0] + 1.6, 4.6, LS[2] - 3.5], pushK(f, 1865, 0.0022), { fov: 58, roll: -0.03 });
+const S15c = (f: number) => dolly([LEVER[0] + 1.35, 1.6, LEVER[2] + 1.75], [LEVER[0] - 0.05, 1.4, LEVER[2] + 0.05], pushK(f, 1834, 0.003), { fov: 42, roll: 0.03 });
 // 16 (golden): wide across the line -> the two soldiers
 const S16a = (f: number) => dolly([11, 2.1, 3.2], [-1, 2.6, -1.8], pushK(f, 1930, 0.0016), { fov: 48 });
 const S16b = (f: number) => dolly([5.0, 1.35, 0.0], [0, 1.3, 0], pushK(f, 2040, 0.0028), { fov: 42, roll: 0.03 });
@@ -263,7 +264,7 @@ const CAMS: Record<number, Key[]> = {
   12: [{ f: 1366, s: (f) => YARD(f, 1366) }, { f: 1440, dur: 22, s: YARDUP(12) }],
   13: [{ f: 1457, s: S13a }, { f: 1560, cut: true, s: S13b }],
   14: [{ f: 1625, s: S14a }, { f: 1709, cut: true, s: S14b }],
-  15: [{ f: 1776, s: S15a }, { f: 1865, cut: true, s: S15b }],
+  15: [{ f: 1776, s: S15a }, { f: 1834, cut: true, s: S15c }, { f: 1865, cut: true, s: S15b }],
   16: [{ f: 1925, s: S16a }, { f: 2040, cut: true, s: S16b }],
 };
 
@@ -324,6 +325,7 @@ export const DOF: Dof[] = [
   { f: 1625, cInf: 11, focus: () => [HOME[0] + 0.8, 1.6, HOME[2] + 5.4] }, // farmer
   { f: 1709, cInf: 8, focus: () => [HOME[0] - 0.2, 1.6, HOME[2] + 5.2] },
   { f: 1776, cInf: 7, focus: () => [CB[0] - 0.4, 1.6, CB[2] + 0.6] },
+  { f: 1834, cInf: 14, focus: () => [LEVER[0], 1.45, LEVER[2]] },
   { f: 1865, cInf: 6, focus: () => [LS[0] + 2, 1.6, LS[2] - 4] },
   { f: 1935, cInf: 0 },                                                    // golden wide
   { f: 2040, cInf: 13, focus: () => [0, 1.6, 0] },                        // the two soldiers

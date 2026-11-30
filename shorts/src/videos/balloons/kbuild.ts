@@ -155,7 +155,7 @@ export const buildDMZ = (root: THREE.Object3D, rays: Ray[]) => {
       lam("blankEast", () => ({ map: blockFacade("eastblank", bl.d, bl.h, "blank") })));
   });
   // loudspeaker tower: a pole, a frame and four horns facing south
-  const grey = lam("lsGrey", () => ({ color: "#8e9399" })), horn = lam("lsHorn", () => ({ color: "#d9dcd8" }));
+  const grey = lam("lsGrey", () => ({ color: "#8e9399" })), horn = lam("lsHorn", () => ({ color: "#d9dcd8", side: THREE.DoubleSide }));
   b.add(cyl(V(LS[0], 0, LS[2]), V(LS[0], 13.2, LS[2]), 0.28, 0.18, 12), grey);
   b.add(boxGeo(V(LS[0] - 1.8, 10.4, LS[2] - 0.2), V(LS[0] + 1.8, 10.6, LS[2] + 0.2)), grey);
   b.add(boxGeo(V(LS[0] - 1.8, 12.4, LS[2] - 0.2), V(LS[0] + 1.8, 12.6, LS[2] + 0.2)), grey);
@@ -203,7 +203,7 @@ export const buildDMZ = (root: THREE.Object3D, rays: Ray[]) => {
   b.add(boxGeo(V(ox - 8, 0, oz + od / 2), V(ox + 8, 0.35, oz + od / 2 + 4)), conc);
   const hedge = lam("hedge", () => ({ color: "#4f9a45" }));
   for (const sx of [-1, 1]) b.add(boxGeo(V(ox + sx * 9, 0, oz + od / 2 + 5), V(ox + sx * 40, 1.0, oz + od / 2 + 6.4)), hedge);
-  b.add(cyl(V(ox + 14, 0, oz + 24), V(ox + 14, 14, oz + 24), 0.14, 0.09, 10), lam("offPole", () => ({ color: "#e9ebee" })));
+  b.add(cyl(V(ox - 2, 0, oz + 18), V(ox - 2, 13, oz + 18), 0.12, 0.08, 10), lam("offPole", () => ({ color: "#e9ebee" })));
   for (const [x, z] of [[ox - 50, oz + 30], [ox + 48, oz + 34], [ox - 36, oz + 60], [ox + 30, oz + 70]]) prop(b, {}, "tree_oak", x, 0, z, 9, x * 0.1);
   // ---- hills beyond the fences ----
   const hill = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);

@@ -341,8 +341,8 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
           const ex: Expr = f >= 297 - 2 ? "grin" : f >= 285 - 2 ? "smile" : "shock";
           stand(out, cam, t, 5, NK_SOLDIER, "nk", STREET[0], 0, STREET[2], { mode: "stand", expr: ex, prop: f >= 288 ? "hold" : null, look: f < 285 ? 0 : -0.6 });
           const hx = STREET[0] + cam.right.x * 0.1, hz = STREET[2] + cam.right.z * 0.1 - 0.05;
-          drop(out, f, "usbin", 200, 120, (u) => (pp) => fxUSB(pp, u), [hx + 0.2, 2.4, hz], [hx, 0.98, hz], 272, 288, 0.13, 0.08, 2);
-          if (f >= 288) out.fx.push({ key: "usbheld", cw: 200, ch: 120, draw: (pp) => fxUSB(pp, 0.85), x: hx, y: 1.0, z: hz, w: 0.13, h: 0.08 });
+          drop(out, f, "usbin", 200, 120, (u) => (pp) => fxUSB(pp, u), [hx + 0.2, 2.4, hz], [hx, 0.98, hz], 272, 288, 0.2, 0.12, 2);
+          if (f >= 288) out.fx.push({ key: "usbheld", cw: 200, ch: 120, draw: (pp) => fxUSB(pp, 0.85), x: hx, y: 1.0, z: hz, w: 0.2, h: 0.12 });
         }
       }
       break;
@@ -367,29 +367,30 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       stand(out, cam, t, 10, FARMERS[0], "fa0", FARM[0], 0, FARM[2], { mode: "stand", expr: ex, look: -0.3, headTilt: f < 432 ? -6 : 0 });
       for (let i = 0; i < 7; i++) {
         const f0 = 402 + i * 5, dx = (hash(i, 1) - 0.5) * 2.6, dz = (hash(i, 2) - 0.5) * 1.6;
-        drop(out, f, `butt${i}`, 160, 160, (u) => (pp) => fxButt(pp, u), [FARM[0] + dx, 7, FARM[2] + dz], [FARM[0] + dx * 0.8, 0.05, FARM[2] + dz], f0, f0 + 26, 0.1, 0.1, 2, i);
+        drop(out, f, `butt${i}`, 160, 160, (u) => (pp) => fxButt(pp, u), [FARM[0] + dx, 7, FARM[2] + dz], [FARM[0] + dx * 0.8, 0.08, FARM[2] + dz], f0, f0 + 26, 0.3, 0.3, 2, i);
       }
       const rk = q(clamp01((f - 434) / 14), 12);
-      if (f >= 422) drop(out, f, `roll${rk}`, 400, 400, () => (pp) => fxRoll(pp, rk), [FARM[0] - 0.3, 7, FARM[2] + 0.3], [FARM[0] + 0.25, 2.05, FARM[2] + 0.15], 422, 440, 0.55, 0.55, 0);
-      if (f >= 452 && f < 466) drop(out, f, "poopfall", 300, 300, () => (pp) => fxPoop(pp, 0), [FARM[0] + 0.9, 6, FARM[2] + 0.4], [FARM[0] + 0.9, 0.2, FARM[2] + 0.4], 452, 466, 0.5, 0.5, 0);
-      if (f >= 466) { out.fx.push({ key: "poopsplat", cw: 300, ch: 300, draw: (pp) => fxPoop(pp, 1), x: FARM[0] + 0.9, y: 0.16, z: FARM[2] + 0.4, w: 0.5, h: 0.5 }); puff(out, f, 466, FARM[0] + 0.9, 0.25, FARM[2] + 0.45, 0.9); }
+      if (f >= 422) drop(out, f, `roll${rk}`, 400, 400, () => (pp) => fxRoll(pp, rk), [FARM[0] - 0.3, 7, FARM[2] + 0.3], [FARM[0] + 0.2, 1.9, FARM[2] + 0.15], 422, 440, 0.55, 0.55, 0);
+      if (f >= 452 && f < 466) drop(out, f, "poopfall", 300, 300, () => (pp) => fxPoop(pp, 0), [FARM[0] + 0.05, 6, FARM[2] + 0.12], [FARM[0] - 0.12, 1.86, FARM[2] + 0.12], 452, 466, 0.34, 0.34, 0);
+      if (f >= 466) { out.fx.push({ key: "poophat", cw: 300, ch: 300, draw: (pp) => fxPoop(pp, 0.6), x: FARM[0] - 0.12, y: 1.86, z: FARM[2] + 0.12, w: 0.34, h: 0.34 }); puff(out, f, 466, FARM[0] - 0.12, 1.95, FARM[2] + 0.15, 0.8); }
       break;
     }
     case 5: {
       const bow = f < 520 ? 0 : Math.min(1.15, easeOut((f - 520) / 6) * 1.15) - 0.15 * smooth((f - 526) / 6);
       bag(out, FARM[0] + 0.9, 0, FARM[2] - 0.2, 0, 0.9, bow);
       spill(out, FARM[0] + 1.6, 0, FARM[2] + 0.4, 0, 1.2);
-      out.fx.push({ key: "poopsplat", cw: 300, ch: 300, draw: (pp) => fxPoop(pp, 1), x: FARM[0] + 0.1, y: 0.16, z: FARM[2] + 0.5, w: 0.45, h: 0.45 });
-      stand(out, cam, t, 10, FARMERS[0], "fa0", FARM[0] - 0.4, 0, FARM[2] - 1.3, { mode: "stand", expr: f >= 534 - 2 ? "stern" : "pained", prop: "nose" });
+      out.fx.push({ key: "poophat", cw: 300, ch: 300, draw: (pp) => fxPoop(pp, 0.6), x: FARM[0] - 0.38, y: 1.98, z: FARM[2] - 1.18, w: 0.34, h: 0.34 });
+      stand(out, cam, t, 10, FARMERS[0], "fa0", FARM[0] - 0.4, 0, FARM[2] - 1.3, { mode: "stand", expr: f >= 534 - 2 ? "stern" : "pained" });
+      for (let i = 0; i < 4; i++) { const a = t * 6 + i * 1.7; out.fx.push({ key: "fly", cw: 120, ch: 120, draw: (pp) => pp.dot(60, 60, 26), x: FARM[0] + 0.9 + 0.35 * Math.cos(a), y: 1.05 + 0.18 * Math.sin(a * 1.3), z: FARM[2] - 0.2 + 0.3 * Math.sin(a), w: 0.04, h: 0.04 }); }
       burst(out, f, 520, FARM[0] + 0.9, 0.75, FARM[2] - 0.1, 0.9);
       break;
     }
     case 6: {
       if (f < 640) break;
       stand(out, cam, t, 12, GUARD, "gd", OFF[0] + 2.6, 0, OFF[2] + 29.5, { mode: "stand", expr: f >= 659 - 2 ? "shock" : "neutral" });
-      drop(out, f, "bagoff", 400, 400, () => (pp) => fxBag(pp, 2), [OFF[0] - 0.6, 12, OFF[2] + 27], [OFF[0] - 0.6, 0.45, OFF[2] + 27], 645, 659, 0.85, 0.85, 0);
-      if (f >= 659) { bag(out, OFF[0] - 0.6, 0, OFF[2] + 27, 2, 0.8); spill(out, OFF[0] - 0.4, 0, OFF[2] + 27.4, 2, 1.6); }
-      burst(out, f, 659, OFF[0] - 0.6, 0.6, OFF[2] + 27, 1.6);
+      drop(out, f, "bagoff", 400, 400, () => (pp) => fxBag(pp, 0), [OFF[0] + 0.9, 12, OFF[2] + 28.5], [OFF[0] + 0.9, 0.45, OFF[2] + 28.5], 645, 659, 0.85, 0.85, 0);
+      if (f >= 659) { bag(out, OFF[0] + 0.9, 0, OFF[2] + 28.5, 0, 0.8); spill(out, OFF[0] + 1.1, 0, OFF[2] + 28.9, 0, 1.6); }
+      burst(out, f, 659, OFF[0] + 0.9, 0.6, OFF[2] + 28.5, 1.6);
       break;
     }
     case 7: case 8: case 15: {

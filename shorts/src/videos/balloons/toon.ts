@@ -657,9 +657,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const k = clamp(prop[1], 0, 1), top: P2 = [hx + 40 * u, hy - 54 * u];
       p.stroke(curve([hx, hy], [hx + 14 * u, hy - 30 * u], top), 3.2 * u, "#5a9a3a");
       if (k > 0.02) {
-        const rr = 24 * u * (0.45 + 0.55 * k);
-        p.ell(top[0], top[1], rr, rr, "#ffffff", 2.4 * u);
-        for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; if (i / 18 > k) continue; p.stroke([[top[0], top[1]], [top[0] + Math.cos(a) * rr * 0.9, top[1] + Math.sin(a) * rr * 0.9]], 1.2 * u, "#c9c2b6"); }
+        const rr = 24 * u, g = p.g;
+        g.save(); g.globalAlpha = 0.95;
+        for (let i = 0; i < 40; i++) { if (i / 40 > k) continue; const a = (i / 40) * Math.PI * 2 + (i % 3) * 0.05, r2 = rr * (0.8 + 0.2 * ((i * 7) % 5) / 5);
+          const ex = top[0] + Math.cos(a) * r2, ey = top[1] + Math.sin(a) * r2;
+          p.stroke([[top[0], top[1]], [ex, ey]], 0.8 * u, "#d8d2c6"); p.ell(ex, ey, 4.5 * u, 4.5 * u, "#ffffff", 0); }
+        g.restore();
       }
       p.dot(top[0], top[1], 3 * u, "#8a7a5a");
       p.dot(hx, hy, 5.5 * u);
@@ -1045,8 +1048,9 @@ export const fxButt = (p: Pen, u: number) => {
 /** a toilet roll trailing a ribbon of paper on a 400 x 400 canvas; u = 0..1 how far it has unrolled */
 export const fxRoll = (p: Pen, u: number) => {
   const tail: P2[] = [];
-  for (let i = 0; i <= 14; i++) { const t = i / 14; tail.push([150 + 220 * t * u, 230 - 160 * t * u + 26 * Math.sin(t * 7 + u * 5)]); }
-  p.line(tail, "#ffffff", 30);
+  for (let i = 0; i <= 16; i++) { const t = i / 16; tail.push([150 + 150 * t * (0.3 + 0.7 * u) + 34 * Math.sin(t * 8 + u * 4), 190 - 175 * t * (0.3 + 0.7 * u)]); }
+  p.line(tail, "#ffffff", 34);
+  for (let i = 2; i < 16; i += 2) { const [x, y] = tail[i]; p.stroke([[x - 14, y + 4], [x + 14, y - 4]], 2.5, "#b9b2a6"); }
   p.poly([[110, 180], [190, 180], [190, 280], [110, 280]], "#f7f5ef", 8);
   p.ell(150, 180, 40, 16, "#ffffff", 8);
   p.ell(150, 180, 14, 6, "#c9b99a", 5);
@@ -1070,6 +1074,9 @@ export const fxBag = (p: Pen, c: number, bow = 0) => {
   p.stroke([[130, 300], [150, 210]], 6, mix(col, "#ffffff", 0.35)); p.stroke([[250, 320], [280, 230]], 5, mix(col, INK, 0.4));
   p.poly([[175, 128], [200, 70], [225, 128]], col, 8); // the twisted neck
   p.poly([[160, 74], [196, 62], [190, 40], [210, 62], [244, 52], [214, 80]], col, 7); // knot ears
+  p.poly([[110, 160], [150, 140], [160, 176], [124, 190]], "#f4f1ea", 5);
+  p.poly([[262, 150], [292, 160], [284, 198], [254, 188]], "#d9573f", 5);
+  p.poly([[300, 200], [338, 194], [340, 206], [302, 212]], "#e39a45", 4);
   if (bow > 0) {
     g.save(); g.translate(200, 200); g.scale(bow, bow); g.translate(-200, -200);
     const R = "#e0383e";
@@ -1166,10 +1173,13 @@ export const fxSeed = (p: Pen) => {
 };
 /** a gust line (white swoosh with a curl, ink edged) on a 600 x 200 canvas; u 0..1 draws it on and off */
 export const fxGust = (p: Pen, u: number) => {
-  const pts: P2[] = [];
   const a0 = Math.max(0, u * 1.6 - 0.6), a1 = Math.min(1, u * 1.6);
-  for (let i = 0; i <= 24; i++) { const t = a0 + (a1 - a0) * (i / 24); pts.push(t < 0.8 ? [30 + 540 * t, 120 + 18 * Math.sin(t * 9)] : [462 + 50 * Math.cos((t - 0.8) * 22), 90 + 40 * Math.sin((t - 0.8) * 22)]); }
-  if (a1 > a0 + 0.02) { p.line(pts, INK, 22, false); p.line(pts, "#ffffff", 12, false); }
+  if (a1 <= a0 + 0.02) return;
+  for (const [dy, len, ph] of [[60, 1, 0], [110, 0.75, 1.3], [150, 0.55, 2.1]] as const) {
+    const pts: P2[] = [];
+    for (let i = 0; i <= 20; i++) { const t = a0 + (a1 - a0) * (i / 20); pts.push([40 + 520 * t * len, dy + 10 * Math.sin(t * 8 + ph)]); }
+    p.stroke(pts, 5, "#ffffff");
+  }
 };
 /** a coloured music note (K-pop) */
 export const fxNoteC = (p: Pen, kind: number, col: string) => {
